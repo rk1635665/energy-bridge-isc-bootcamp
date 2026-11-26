@@ -1,0 +1,62 @@
+name: Deploy Toolkit
+ 
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "modules/**"
+ 
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Pick one"
+        required: false
+        type: choice
+        options:
+          - test
+          - prod
+ 
+jobs:
+  build-modules:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+ 
+    container:
+      image: cognite/toolkit:0.8.191
+ 
+    strategy:
+      matrix:
+        include:
+          # Deploy to test automatically on push to main
+          - environment: ${{ inputs.environment != '' && inputs.environment || 'test' }}
+ 
+    environment: ${{ matrix.environment }}
+ 
+    env:
+      # Cognite Toolkit environment variables
+      CDF_PROJECT: cdf-bootcamp-04-${{ matrix.environment }}
+      CDF_CLUSTER: westeurope-1
+ 
+      IDP_TENANT_ID: 16e3985b-ebe8-4e24-9da4-933e21a9fc81
+      IDP_TOKEN_URL: https://login.microsoftonline.com/16e3985b-ebe8-4e24-9da4-933e21a9fc81/oauth2/v2.0/token
+      LOGIN_FLOW: client_credentials
+ 
+      IDP_CLIENT_ID: ${{ vars.IDP_CLIENT_ID }}
+      IDP_CLIENT_SECRET: ${{ secrets.IDP_CLIENT_SECRET }}
+ 
+      HIERARCHY_PATH_TRIGGER_CLIENT_ID: ${{ vars.HIERARCHY_PATH_TRIGGER_CLIENT_ID }}
+      IDP_WF_HIERARCHY_PATH_TRIGGER_SECRET: ${{ secrets.IDP_WF_HIERARCHY_PATH_TRIGGER_SECRET }}
+ 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+ 
+      - name: Verify Toolkit Authorization
+        run: yes | cdf auth verify
+ 
+      - name: Build Toolkit Configurations
+        run: cdf build --env=${{ matrix.environment }}
+ 
+      - name: Deploy Toolkit Configurations
+        run: cdf deploy

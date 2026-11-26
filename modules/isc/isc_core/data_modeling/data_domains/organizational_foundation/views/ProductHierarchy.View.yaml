@@ -1,0 +1,166 @@
+space: {{ isc_OrganizationalFoundationSchemaSpace }}
+externalId: ProductHierarchy
+name: ProductHierarchy
+description: Product classification hierarchy interface for sector, family, group, and subgroup nodes.
+version: '{{viewVersion}}'
+properties:
+  sourceCreatedUser:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: sourceCreatedUser
+    name: Source Created User
+  sourceUpdatedUser:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: sourceUpdatedUser
+    name: Source Updated User
+  name:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: name
+    name: Name
+  description:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: description
+    name: Description
+  tags:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: tags
+    name: Tags
+  aliases:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: aliases
+    name: Aliases
+  sourceId:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: sourceId
+    name: Source ID
+  sourceContext:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: sourceContext
+    name: Source context
+  sourceCreatedTime:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: sourceCreatedTime
+    name: Source created time
+  sourceUpdatedTime:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: sourceUpdatedTime
+    name: Source updated time
+  parent:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: parent
+    name: Parent
+    source:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      version: '{{viewVersion}}'
+      type: view
+  root:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: root
+    name: Root
+    source:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      version: '{{viewVersion}}'
+      type: view
+  path:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: path
+    name: Path
+    source:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      version: '{{viewVersion}}'
+      type: view
+  pathLastUpdatedTime:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: pathLastUpdatedTime
+    name: Path last updated time
+  declaredType:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: declaredType
+    name: Declared Type
+    source:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: DeclaredTypes
+      version: '{{viewVersion}}'
+      type: view
+  hierarchyCode:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: hierarchyCode
+    name: Hierarchy Code
+  hierarchyLevel:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: hierarchyLevel
+    name: Hierarchy Level
+  hierarchyDepth:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: hierarchyDepth
+    name: Hierarchy Depth
+  productHierarchyCode:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: productHierarchyCode
+    name: Product Hierarchy Code
+  productFamilyCode:
+    container:
+      space: {{ isc_OrganizationalFoundationSchemaSpace }}
+      externalId: ProductHierarchy
+      type: container
+    containerPropertyIdentifier: productFamilyCode
+    name: Product Family Code
